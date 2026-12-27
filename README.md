@@ -13,4 +13,4 @@ Collection types, themes, services and plugins for [HoardStuff](https://github.c
 
 HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases. What is offered here has been checked, tested and signed.
 
-Guides for making your own, with templates and a check to run yourself, will be in `docs/`.
+Guides for making your own are in `docs/`. So far: [a plugin with a feature](docs/feature-plugins.md).

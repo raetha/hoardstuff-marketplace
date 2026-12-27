@@ -1,0 +1,102 @@
+# Making a plugin with a feature
+
+A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) is a complete example. If you only want another type of collection, or colours, you don't need one: types and themes hold no code.
+
+The interface is new, and can still change until HoardStuff's first release.
+
+## The folder
+
+```
+features/shelfie/
+  plugin.json
+  __init__.py
+  templates/note.html
+```
+
+More `.py` files are fine, and a `README.md`. Nothing else can be in it. This is `plugin.json`:
+
+```json
+{
+  "format": 1,
+  "package": "shelfie",
+  "version": "1.0.0",
+  "name": "Shelfie",
+  "about": "Short notes about a collection.",
+  "permissions": { "things": "read" },
+  "keeps": {
+    "note": { "says": { "text": { "text": 500 } } }
+  }
+}
+```
+
+The names of the plugin and of what it keeps are stored with people's data, so never change them.
+
+And `__init__.py`:
+
+```python
+from hoardstuff.plugins.features import Away, Feature, Shown, _, gettext_lazy, page
+
+
+class Shelfie(Feature):
+    views = {"notes": gettext_lazy("Notes")}
+
+    def view(self, here, key):
+        return Shown("notes.html", {"notes": here.bundles("note")})
+
+    @page("new/", post=True)
+    def new(self, here):
+        here.start("note", here.posted.get("name", ""), {"text": here.posted.get("text", "")})
+        here.say(_("Saved."))
+        return Away(here.view_address("notes"))
+```
+
+A collection has the plugin when its type names it, in `collection.json`: `"plugins": { "shelfie": {} }`. What stands between the braces is for the plugin to read, in `here.shelf.says`. A kind within a type, such as a card game, can tell it more, and `here.shelf.about(maker)` gives that.
+
+## What you get
+
+Everything comes from `hoardstuff.plugins.features`, and [`here.py`](https://github.com/raetha/hoardstuff/blob/dev/hoardstuff/plugins/here.py) has all of it, each with a line on what it does. The most important is `Here`: one person, looking at one collection. It already knows what that person may see and change, and refuses the rest.
+
+| Ask for | To |
+| --- | --- |
+| `"things": "read"` | See the things in the collection: `here.things()`, `here.thing()` |
+| `"things": "change"` | Also put them in what you keep, and take them out: `here.put()`, `here.take_out()` |
+| `"places": true` | Know where something you keep is, and let people pick a place |
+| `"loans": true` | Know what is lent out: `thing.lent` |
+| `"people": true` | Know whose a thing is, and who made what you keep |
+
+People read these before they install a plugin, so ask for as little as you can. Prices, notes about a copy and private details are never given.
+
+## What you keep
+
+Each kind in `keeps` can have:
+
+- **`says`**: what one says of itself, each with the longest text it can be (`{"text": 500}`), or as a list of so many texts of such a length (`{"words": 20, "each": 60}`). Anything else is cut or dropped. Fill in `takes` to look it over once more: it also gets what comes out of an export that someone may have changed.
+- **`owned`**: it is of one person, who can change it. Otherwise it is of whoever manages the collection.
+- **`holds`**: things are really in it, as cards are in a deck, and not in their place meanwhile. HoardStuff then shows it on the page of a thing, in places, in the search and where things are scanned, with the `words` you give it. A copy can be in one such thing at a time.
+- **`parts`**: the parts that a thing can be in, such as a sideboard.
+- **`most`**: how many a collection can have. It is 200 without this.
+
+HoardStuff stores it all, so it is in backups and exports, and goes when someone deletes their account.
+
+## Pages
+
+- `@page("<n>/edit/")` makes a method a page at `/collections/<collection>/<plugin>/<n>/edit/`, and gives it the number. `<n>/` is the page of something you keep, and `new/` starts one.
+- A page that is just opened can't change anything. Check `here.is_form`, or use `@page(…, post=True)`.
+- Answer with `Shown("a.html", {…}, title)` or `Away(address)`. If something isn't there: `raise here.not_there()`.
+- Templates are [Django's](https://docs.djangoproject.com/en/stable/ref/templates/language/). They have `here`, what you give them, and these: `{% picture thing %}`, `{% front thing %}`, `{% place where %}`, `{% field one %}`, `{% address "new/" %}`, `{% scan_into bundle %}`. Every form needs `{% csrf_token %}`.
+- Use HoardStuff's own classes (`btn`, `row`, `sections`, `grid`), so that every theme fits. No scripts, and no colours written out.
+- Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page.
+
+## What isn't allowed
+
+The check refuses other imports than the interface, your own files and harmless parts of Python (`re`, `datetime`, `json`, `math` and the like), names that start with an underscore on anything but `self`, `open`, `eval`, `getattr` and their kind, and `.format()`. In pages: scripts, `|safe`, `{% load %}` and `{% extends %}`.
+
+That is no guarantee, since a plugin runs inside HoardStuff. It keeps mistakes out, and helps whoever reads your code before it is offered here.
+
+## Check it
+
+With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repository:
+
+```
+cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace
+```
