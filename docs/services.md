@@ -29,7 +29,7 @@ More `.py` files are fine, and a `README.md`. Start from [`templates/services/sh
 }
 ```
 
-- **`kinds`** are what it is for, as its classes say in `kinds` and `series_kinds` too: `books`, `screen`, `music`, `comics`, `boardgames`, `videogames`, `lego`, `cards`, `sportscards`, `coins`, `stamps`, `art`, `jewelry`, `barcode`, or `none` for people's own types.
+- **`kinds`** are what it is for, as its classes say in `kinds` and `series_kinds` too: `books`, `screen`, `music`, `comics`, `boardgames`, `videogames`, `lego`, `cards`, `sportscards`, `coins`, `stamps`, `art`, `jewelry`, `barcode`, or `none` for people's own types. A type that others made can have a name of its own, its `lookup`, which works here too.
 - **`does`** has what it can do: `details` (looking things up), `prices`, `files` (reading an exported file) and `account` (sync).
 - **`websites`** are the names of all servers that it asks, without `https://`. Whoever installs it sees them first, and it can't ask any other: such a request fails. Pages that people only open in their browser, and covers, don't belong in the list. A service that only reads files leaves it empty.
 

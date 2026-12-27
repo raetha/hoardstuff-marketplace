@@ -15,6 +15,10 @@ HoardStuff comes with everything made here, so a server without internet lacks n
 
 ## Making your own
 
+- [A collection type](docs/collection-types.md), with an [example](templates/collections/teapots). No code
+- [A theme](docs/themes.md), with an [example](templates/themes/orchard). No code
 - [A service](docs/services.md), with an [example](templates/services/shelfie) to start from
 - [A card game](docs/card-games.md)
-- [A plugin with a feature](docs/feature-plugins.md), also for the camera and for recognizing what is in a picture
+- [A plugin with a feature](docs/feature-plugins.md), with an [example](templates/features/short-notes), also for the camera and for recognizing what is in a picture
+
+HoardStuff takes any of them as a zip file, under **Server settings → Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.

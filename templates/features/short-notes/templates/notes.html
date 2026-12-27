@@ -1,0 +1,17 @@
+{% for note in notes %}
+<section class="spaced">
+  <h2>{{ note.name }}</h2>
+  <p>{{ note.data.text|linebreaksbr }}</p>
+  {% if note.can_change %}<form method="post" action="{{ note.href }}delete/">{% csrf_token %}<button class="btn">{% translate "Delete" %}</button></form>{% endif %}
+</section>
+{% empty %}
+<p class="soft">{% translate "There are no notes yet." %}</p>
+{% endfor %}
+{% if can_add %}
+<form method="post" action="{% address "new/" %}" class="spaced">
+  {% csrf_token %}
+  <p><label for="note-name">{% translate "Name" %}</label><input id="note-name" name="name" maxlength="100" required></p>
+  <p><label for="note-text">{% translate "Note" %}</label><textarea id="note-text" name="text" rows="4" maxlength="500"></textarea></p>
+  <p><button class="btn go">{% translate "Add the note" %}</button></p>
+</form>
+{% endif %}

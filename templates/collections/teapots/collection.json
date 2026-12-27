@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "package": "teapots",
+  "version": "1.0.0",
+  "name": "Teapots",
+  "about": "Teapots with their material, their glaze and how much they hold.",
+  "one": "a teapot",
+  "counted": ["{n} teapot", "{n} teapots"],
+  "noun": "teapot",
+  "maker": "Potter or factory",
+  "shape": "object",
+  "view": "covers",
+  "sections": "data.material",
+  "lookup": "teapots",
+  "features": {
+    "one_maker": true
+  },
+  "fields": [
+    {
+      "key": "material",
+      "label": "Material",
+      "kind": "choice",
+      "options": ["Porcelain", "Stoneware", "Earthenware", "Cast iron", "Silver", "Glass"],
+      "filter": true,
+      "column": true
+    },
+    {"key": "glaze", "label": "Glaze", "kind": "text", "hint": "Such as celadon, or salt glaze"},
+    {"key": "holds", "label": "Holds", "kind": "number", "unit": "ml", "column": true},
+    {"key": "marks", "label": "Marks on the bottom", "kind": "text", "called": ["mark", "stamp"]},
+    {"key": "condition", "label": "Condition", "kind": "choice", "options": ["Perfect", "Used", "Chipped", "Repaired"], "filter": true}
+  ],
+  "statistics": {
+    "facts": [
+      {"sum": "holds", "per": 1000, "label": "Litres of tea in all", "largest": "The largest", "says": "{n} ml"}
+    ],
+    "charts": [
+      {"count": "maker", "most": 10},
+      {"count": "data.material"},
+      {"spread": "holds", "from": [1, 250, 500, 1000, 2000], "label": "Size, in ml"}
+    ]
+  },
+  "shops": [
+    {"name": "Etsy", "url": "https://www.etsy.com/search?q={q}"}
+  ],
+  "plugins": {"short-notes": {}},
+  "shop_words": ["maker", "title"]
+}

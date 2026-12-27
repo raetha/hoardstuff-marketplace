@@ -7,24 +7,23 @@ The interface is new, and can still change until HoardStuff's first release.
 ## The folder
 
 ```
-features/shelfie/
+features/short-notes/
   plugin.json
   __init__.py
-  templates/note.html
+  templates/notes.html
 ```
 
-More `.py` files are fine, and a `README.md`. A plugin for the camera also has a folder `files`. Nothing else can be in it. This is `plugin.json`:
+More `.py` files are fine, and a `README.md`. A plugin for the camera also has a folder `files`. Nothing else can be in it. Start from [`templates/features/short-notes`](../templates/features/short-notes), which has all three files. This is `plugin.json`:
 
 ```json
 {
   "format": 1,
-  "package": "shelfie",
+  "package": "short-notes",
   "version": "1.0.0",
-  "name": "Shelfie",
+  "name": "Short notes",
   "about": "Short notes about a collection.",
-  "permissions": { "things": "read" },
   "keeps": {
-    "note": { "says": { "text": { "text": 500 } } }
+    "note": {"says": {"text": {"text": 500}}}
   }
 }
 ```
@@ -34,23 +33,35 @@ The names of the plugin and of what it keeps are stored with people's data, so n
 And `__init__.py`:
 
 ```python
-from hoardstuff.plugins.features import Away, Feature, Shown, _, gettext_lazy, page
+from hoardstuff.plugins.features import Away, Feature, Here, Shown, _, gettext_lazy, page
 
 
-class Shelfie(Feature):
+class ShortNotes(Feature):
     views = {"notes": gettext_lazy("Notes")}
 
-    def view(self, here, key):
-        return Shown("notes.html", {"notes": here.bundles("note")})
+    def view(self, here: Here, key):
+        return Shown("notes.html", {"notes": here.bundles("note"), "can_add": here.shelf.can_manage})
 
     @page("new/", post=True)
-    def new(self, here):
-        here.start("note", here.posted.get("name", ""), {"text": here.posted.get("text", "")})
-        here.say(_("Saved."))
+    def new(self, here: Here):
+        name = here.posted.get("name", "").strip()
+        if not name:
+            here.complain(_("Give the note a name."))
+        elif here.is_full("note"):
+            here.complain(_("This collection has as many notes as there can be."))
+        else:
+            here.start("note", name, {"text": here.posted.get("text", "")})
+            here.say(_("Saved."))
+        return Away(here.view_address("notes"))
+
+    @page("<n>/delete/", post=True)
+    def delete(self, here: Here, n: int):
+        here.delete(here.bundle("note", n, change=True))
+        here.say(_("The note is gone."))
         return Away(here.view_address("notes"))
 ```
 
-A collection has the plugin when its type names it, in `collection.json`: `"plugins": { "shelfie": {} }`. What stands between the braces is for the plugin to read, in `here.shelf.says`. A kind within a type, such as a card game, can tell it more, and `here.shelf.about(maker)` gives that.
+A collection has the plugin when its type names it, in `collection.json`: `"plugins": { "short-notes": {} }`. What stands between the braces is for the plugin to read, in `here.shelf.says`. A kind within a type, such as a card game, can tell it more, and `here.shelf.about(maker)` gives that.
 
 ## What you get
 
@@ -156,3 +167,5 @@ With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repos
 ```
 cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace
 ```
+
+To try it on a server of your own, set `HOARDSTUFF_UNSIGNED_PLUGINS=true` for the container. Then make a zip file of the folder, and add it under **Server settings → Marketplace → Add from a file**, with a type that names it.

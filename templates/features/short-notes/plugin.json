@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "package": "short-notes",
+  "version": "1.0.0",
+  "name": "Short notes",
+  "about": "Short notes about a collection.",
+  "keeps": {
+    "note": {"says": {"text": {"text": 500}}}
+  }
+}
