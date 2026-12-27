@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "package": "shelfie",
+  "version": "1.0.0",
+  "name": "Shelfie",
+  "about": "Old and rare books, and what you paid for yours.",
+  "kinds": ["books"],
+  "does": ["details", "files"],
+  "websites": ["api.shelfie.example"]
+}

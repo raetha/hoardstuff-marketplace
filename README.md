@@ -8,9 +8,13 @@ Collection types, themes, services and plugins for [HoardStuff](https://github.c
 | --- | --- | --- |
 | Collections | Types of things to collect, such as books, and kinds within them, such as Magic among card games | Never |
 | Themes | Colours for light and dark | Never |
-| Services | Where details, prices and sync come from | In a plugin, where it needs any |
+| Services | Where details, prices and sync come from. Each names the websites it asks, and can't ask others | Yes |
 | Features | Plugins such as decks, coin books, card scanning and keywords from pictures | Yes |
 
 HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases. What is offered here has been checked, tested and signed.
 
-Guides for making your own are in `docs/`. So far: [a plugin with a feature](docs/feature-plugins.md), also for the camera and for recognizing what is in a picture.
+## Making your own
+
+- [A service](docs/services.md), with an [example](templates/services/shelfie) to start from
+- [A card game](docs/card-games.md)
+- [A plugin with a feature](docs/feature-plugins.md), also for the camera and for recognizing what is in a picture

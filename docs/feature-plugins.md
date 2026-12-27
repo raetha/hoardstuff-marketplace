@@ -1,6 +1,6 @@
 # Making a plugin with a feature
 
-A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) and [`features/coin-books`](../features/coin-books) are complete examples. If you only want another type of collection, or colours, you don't need one: types and themes hold no code.
+A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) and [`features/coin-books`](../features/coin-books) are complete examples. If you only want another type of collection, or colours, you don't need one: types and themes hold no code. To connect another site, make a [service](services.md).
 
 The interface is new, and can still change until HoardStuff's first release.
 
