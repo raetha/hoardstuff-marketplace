@@ -2,7 +2,7 @@
 
 Collection types, themes, services and plugins for [HoardStuff](https://github.com/raetha/hoardstuff), the self-hosted home for everything your household collects.
 
-**This is being built, and nothing can be installed from here yet.** The plan has four sections:
+It has four sections:
 
 | Section | Holds | Code |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Collection types, themes, services and plugins for [HoardStuff](https://github.c
 | Services | Where details, prices and sync come from. Each names the websites it asks, and can't ask others | Yes |
 | Features | Plugins such as decks, coin books, card scanning and keywords from pictures | Yes |
 
-HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases. What is offered here has been checked, tested and signed.
+HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases, under **Server settings → Marketplace**. What is offered here has been checked, tested and signed. The first release is still to come.
 
 ## Making your own
 

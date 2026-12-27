@@ -48,6 +48,99 @@ jobs:
         working-directory: hoardstuff
         run: python -m hoardstuff.packages ../marketplace ../marketplace/templates
 
+  # A version that wasn't released yet goes into a new release, signed, with the list that every HoardStuff reads.
+  # What was released before stays in the release it came with, so that people can go back.
+  release:
+    name: Release what is new
+    needs: [no-code, check]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    concurrency: release
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: marketplace
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: raetha/hoardstuff
+          ref: dev
+          path: hoardstuff
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Get what signs
+        run: pip install --only-binary :all: "$(grep '^cryptography==' hoardstuff/requirements.txt)"
+      - name: Make and sign the packages
+        id: make
+        working-directory: hoardstuff
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+              echo "::notice::There is no SIGNING_KEY yet, so nothing is released."
+              exit 0
+          fi
+          last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.prerelease | not) | .tag_name | tonumber] | max // 0')
+          before=()
+          if [ "$last" -gt 0 ]; then
+              gh release download "$last" --repo "$GITHUB_REPOSITORY" --pattern list.txt --dir ../before
+              before=(--before ../before/list.txt)
+          fi
+          python -m hoardstuff.packages.releasing ../marketplace ../out --number "$((last + 1))" "${before[@]}" > ../notes.md
+          cat ../notes.md
+          if grep -q '^- ' ../notes.md; then echo "number=$((last + 1))" >> "$GITHUB_OUTPUT"; fi
+      - name: Publish them
+        if: steps.make.outputs.number
+        env:
+          NUMBER: ${{ steps.make.outputs.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The list goes last, so that nobody reads of a package that isn't there yet.
+          gh release create "$NUMBER" out/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+              --title "Release $NUMBER" --notes-file notes.md
+          gh release upload "$NUMBER" out/list.txt --repo "$GITHUB_REPOSITORY"
+          gh release edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+
+  sync-dev:
+    needs: [no-code, check, release]
+    if: >-
+      always() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.no-code.result == 'success' && needs.check.result == 'success' && needs.release.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Everything on dev was released: it has main's files, or it's part of the pull request just merged.
+      - name: Reset dev to main if everything on it was released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          released=false
+          if git diff --quiet origin/main origin/dev; then
+              released=true
+          else
+              pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
+              if [ -n "$pr" ] && git fetch -q origin "refs/pull/$pr/head" &&
+                  git merge-base --is-ancestor origin/dev FETCH_HEAD; then
+                  released=true
+              fi
+          fi
+          if [ "$released" = true ]; then
+              git push --force origin origin/main:refs/heads/dev
+          else
+              echo "dev has changes that aren't on main: left as it is"
+          fi
+
   ci:
     name: CI passed
     if: always()
