@@ -133,6 +133,16 @@ Your `Feature` then has `camera` (the words on the two buttons), `fetched` (what
 
 Pictures of what people have never go to the server. That is a rule, and whoever reads your scripts looks for it.
 
+## What is in a picture
+
+A plugin can also look at the pictures of things on the server, and say which words fit. [`features/picture-keywords`](../features/picture-keywords) does it, and [picture-keywords.md](picture-keywords.md) says how. A server uses one such plugin at a time. Ask for `"pictures": true`, make your class a `Sight` instead of a `Feature`, and fill in all its methods, which say what they want.
+
+- Name the models under `sees`, as ours does: exactly `small`, `medium` and `large`, each with the half that `looks` and the one that `reads`, and the file with the `pieces` of words. HoardStuff gets them, compares the hash, and tells people first what they take: `kept` is the share of the download that stays, and `works` the megabytes of memory on top of the file.
+- A file reaches you as an array of numbers up to 255, which is only read from the disk as far as you use it.
+- Calculate with `np` from the interface. It is numpy without what reads or writes files. Import it inside the function that needs it, or in a file that is only imported there, since it takes memory that most of a server never uses.
+- Files that you need yourself go in the folder `data`, as `.npz`. `self.data("name.npz")` gives what is in one, and `arrays` of the interface reads it.
+- HoardStuff keeps what you say of a picture apart from everything that people fill in, and never brings back a word that someone took away.
+
 ## What isn't allowed
 
 The check refuses other imports than the interface, your own files and harmless parts of Python (`re`, `datetime`, `json`, `math` and the like), names that start with an underscore on anything but `self`, `open`, `eval`, `getattr` and their kind, and `.format()`. In pages: scripts, `|safe`, `{% load %}` and `{% extends %}`.
