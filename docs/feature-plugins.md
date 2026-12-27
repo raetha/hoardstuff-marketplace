@@ -9,11 +9,12 @@ The interface is new, and can still change until HoardStuff's first release.
 ```
 features/short-notes/
   plugin.json
+  icon.svg
   __init__.py
   templates/notes.html
 ```
 
-More `.py` files are fine, and a `README.md`. A plugin for the camera also has a folder `files`. Nothing else can be in it. Start from [`templates/features/short-notes`](../templates/features/short-notes), which has all three files. This is `plugin.json`:
+`icon.svg` is [its icon](collection-types.md#an-icon). More `.py` files are fine, and a `README.md`. A plugin for the camera also has a folder `files`. Nothing else can be in it. Start from [`templates/features/short-notes`](../templates/features/short-notes), which has all three files. This is `plugin.json`:
 
 ```json
 {

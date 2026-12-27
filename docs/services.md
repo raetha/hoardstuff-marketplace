@@ -12,9 +12,10 @@ Services that look things up are asked whenever someone scans or searches. Those
 services/shelfie/
   service.json
   __init__.py
+  icon.svg
 ```
 
-More `.py` files are fine, and a `README.md`. Start from [`templates/services/shelfie`](../templates/services/shelfie), which has both files. This is `service.json`:
+More `.py` files are fine, and a `README.md`. Start from [`templates/services/shelfie`](../templates/services/shelfie), which has all three. `icon.svg` is [its icon](collection-types.md#an-icon), and this is `service.json`:
 
 ```json
 {
@@ -152,7 +153,7 @@ class Shelfie(Plugin):
 - With `sends = "owned"`, `copy_of` can give a short text of what `push` says about someone's copy, such as its format. When that text changes, `push` gets the thing again.
 - `record.ids` has the thing's numbers elsewhere, such as `{"tmdb": "603"}`, or `{"lego": "75192-1"}` for a set. Fill it in when the service gives them, since a number is a surer match than a title.
 - `account.state` is a dictionary to remember things in between runs.
-- `icon` shows beside your service's name, and on a collection that syncs with it: the `d` of one SVG path in a 24 by 24 box, drawn in black on white, or a tuple of several, each with its colour: `(("M0 0h24v24z", "#ba478f"), …)`. Without it, the first letter of the name shows. [Simple Icons](https://simpleicons.org) has many, free to use. Check that the service allows it, as [ours](https://github.com/raetha/hoardstuff/blob/dev/docs/integrations.md#icons) were.
+- An [`icon.svg`](collection-types.md#an-icon) beside the code shows with your service's name, and on a collection that syncs with it, black on a white tile or in its own colours. Without one, the first letter of the name shows. [Simple Icons](https://simpleicons.org) has many logos, free to use. Check that the service allows it, as [ours](https://github.com/raetha/hoardstuff/blob/dev/docs/integrations.md#icons) were, and say in a comment in the file where it is from.
 - `reads` and `changes` tell people what HoardStuff reads in their account and what it changes there, before they link it. Mark both for translation if you can. People then choose to bring things in once, every hour, or both ways. The last is only offered with `push`, which is never called for the other two.
 - People choose which of their collections sync. The plugin doesn't notice: it gives everything on someone's lists, and `push` gets only things from those collections.
 - `ask` sends a POST when it gets `json` or `form`, and anything else with `method="PATCH"`.

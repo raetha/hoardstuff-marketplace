@@ -11,10 +11,11 @@ For a kind within a type, such as another card game, see [Adding a card game](ca
 ```
 collections/teapots/
   collection.json
+  icon.svg
   locale/de.json
 ```
 
-`locale` is for translations, and a `README.md` is fine. Nothing else can be in it. This is the least that `collection.json` can say:
+`icon.svg` is [its icon](#an-icon), `locale` is for translations, and a `README.md` is fine. Nothing else can be in it. This is the least that `collection.json` can say:
 
 ```json
 {
@@ -106,6 +107,22 @@ A **chart** is one of these. Yours come first, and the usual ones about somethin
 - `years`: how many came out in each year. Its text is the name of the chart.
 
 Private details can't be in statistics.
+
+## An icon
+
+`icon.svg` shows beside the type in the marketplace, on its collections and where people choose what they collect. Features and services can have one in the same way. Without it, the first letter of the name shows.
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M6 10h11v4a5.5 5.5 0 0 1-11 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>
+```
+
+- It starts as this one does, in a box of 24 by 24, and has only paths in it, at most 16. The file is 12 KB at most.
+- A path can say `d`, `fill`, `fill-rule`, `stroke`, `stroke-width`, `stroke-linecap` and `stroke-linejoin`. Anything else is refused.
+- Use no colour, or `currentColor`: it then takes the colour of the words beside it, in light and in dark. A service's logo can have its own.
+- It shows as small as 28 pixels, so draw one thing, with lines about 2 wide.
+- Show what is collected, not a maker's logo, unless the maker allows that. A drawing that looks like someone's logo is taken for it too.
 
 ## Translations
 

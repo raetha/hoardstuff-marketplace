@@ -27,6 +27,8 @@ themes/orchard/
 
 The colours of walls, covers and spines aren't part of a theme: people pick those.
 
+A theme needs no icon or screenshot. HoardStuff draws a strip and a sample page in its colours, for light and for dark, so they are always right.
+
 ## It has to be readable
 
 The check measures the contrast that WCAG asks for: 4.5 for words, and 3 for edges, marks and charts. It names every pair that has less:
