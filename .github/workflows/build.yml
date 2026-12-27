@@ -74,7 +74,7 @@ jobs:
         with:
           python-version: "3.15"
       - name: Get what signs
-        run: pip install --only-binary :all: "$(grep '^cryptography==' hoardstuff/requirements.txt)"
+        run: pip install --only-binary=:all: "$(grep '^cryptography==' hoardstuff/requirements.txt)"
       - name: Make and sign the packages
         id: make
         working-directory: hoardstuff
