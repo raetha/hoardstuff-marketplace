@@ -1,0 +1,41 @@
+# Checks everything that is offered here.
+name: Build
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  no-code:
+    name: No code in types and themes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Only descriptions, words, lists and pictures
+        run: |
+          found=$(find collections themes -type f ! -name '*.yaml' ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.webp' 2> /dev/null || true)
+          if [ -n "$found" ]; then
+              echo "Only plugins may hold anything else:"
+              echo "$found"
+              exit 1
+          fi
+
+  ci:
+    name: CI passed
+    if: always()
+    needs: [no-code]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Every check job passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -qE '"(failure|cancelled)"'; then exit 1; fi
