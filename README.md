@@ -22,3 +22,5 @@ HoardStuff comes with everything made here, so a server without internet lacks n
 - [A plugin with a feature](docs/feature-plugins.md), with an [example](templates/features/short-notes), also for the camera and for recognizing what is in a picture
 
 HoardStuff takes any of them as a zip file, under **Server settings → Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.
+
+How releases are set up, for the owner: [docs/releasing.md](docs/releasing.md).
