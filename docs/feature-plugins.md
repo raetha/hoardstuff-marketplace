@@ -13,7 +13,7 @@ features/shelfie/
   templates/note.html
 ```
 
-More `.py` files are fine, and a `README.md`. Nothing else can be in it. This is `plugin.json`:
+More `.py` files are fine, and a `README.md`. A plugin for the camera also has a folder `files`. Nothing else can be in it. This is `plugin.json`:
 
 ```json
 {
@@ -65,6 +65,7 @@ To go over everything of a type that a person can see, in this collection and th
 | `"places": true` | Know where something you keep is, and let people pick a place |
 | `"loans": true` | Know what is lent out: `thing.lent` |
 | `"people": true` | Know whose a thing is, and who made what you keep |
+| `"camera": true` | Run scripts of your own on the pages with the camera |
 
 People read these before they install a plugin, so ask for as little as you can. Prices, notes about a copy and private details are never given.
 
@@ -92,6 +93,45 @@ HoardStuff stores it all, so it is in backups and exports, and goes when someone
 - Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page.
 
 Fill in `begin` to offer something in a collection that is still empty.
+
+## The camera
+
+A plugin can recognize things that have no barcode. [`features/card-scanning`](../features/card-scanning) does it for cards. Ask for `"camera": true`, put your scripts in the folder `files`, and name them in the order they load:
+
+```json
+"scripts": { "camera": ["camera.js"], "photo": ["card-photo.js"] }
+```
+
+Those for `camera` are on the pages where people scan. Those for `photo` are where they add a photo of their own copy.
+
+**In the browser**, `camera.js` adds a function to the list `window.hoardstuffCameras`. HoardStuff calls it with these:
+
+| | |
+| --- | --- |
+| `video`, `held` | The camera's picture, and how high the frame on screen is, as a part of what shows |
+| `ask(what)` | Asks the server. `{ picture: "…" }`, with fingerprints and a dot between them, says whether it is `sure`. With `near: 1` it gives what it could be, and with `printings: 1` every version of the likeliest |
+| `say(text)`, `ready(yes)` | Tells the person something, and says whether things can be recognized yet |
+| `texts` | The addresses of a text reader, Tesseract |
+| `keepsPhoto()` | Whether the person wants a photo of what they scan |
+
+It gives back an object with `hint` (what to do, in a sentence), `looking`, `opened()`, and three that look: `look(high, goesOn)` for each look of the open camera, `closest(high)` for the button, and `photo(picture)`. `look` gives nothing, or a function that says what was seen. All of them say it the same way: `{ picture, closer, photo }`, with the fingerprint to search by, how a closer look sorts what is found, and a photo or nothing.
+
+**On the server**, name the file with everything you can recognize, and HoardStuff gets it, checks it and keeps it up to date:
+
+```json
+"fetches": {
+  "cards": {
+    "name": "List of cards", "address": "https://example.org/cards-1.gz", "days": 7,
+    "usual": 15, "most": 40, "unpacked": 100, "kept": 1.75, "memory": 13
+  }
+}
+```
+
+It has to be packed with gzip. `usual`, `most` and `unpacked` are megabytes. `kept` and `memory` say how many times the download it takes on the disk and in memory, which people see before it is fetched. Put a new number in the address when you change what is in the file.
+
+Your `Feature` then has `camera` (the words on the two buttons), `fetched` (what the page of data sources says about the file), and `read(name, body)`, which makes a `Recognizer` of it. A fingerprint has 32 bytes. `Prints` compares one with hundreds of thousands at once.
+
+Pictures of what people have never go to the server. That is a rule, and whoever reads your scripts looks for it.
 
 ## What isn't allowed
 
