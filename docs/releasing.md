@@ -1,6 +1,15 @@
 # Setting up releases
 
-This is for whoever owns this repository. It is done once. Until then nothing is released, and HoardStuff asks GitHub for nothing.
+This is for whoever owns this repository. It is done once.
+
+| | Releases | Test versions |
+| --- | --- | --- |
+| Made by | Merging into `main` | Each push to `dev` |
+| What | Every package with a new version, as release 1, 2, 3 and so on | Every package that changed, such as `1.0.1-dev.2612271430`, in the release `testing` |
+| For | Releases of HoardStuff | Test builds of HoardStuff |
+| Key | `SIGNING_KEY` | `TEST_SIGNING_KEY` |
+
+There are two keys so that nothing on `dev` can ever be signed as a release.
 
 ## 1. The signing key
 
@@ -23,7 +32,17 @@ If your computer's `openssl` doesn't know Ed25519, as an older Mac's may not, in
 2. Under **Deployment branches and tags**, choose **Selected branches and tags**, and add `main`. No other branch can then use the key.
 3. **Add environment secret**: the name is `SIGNING_KEY`, and the value is everything in `signing.pem`.
 
-## 3. The settings of the repository
+## 3. The key for test versions
+
+Make another key in the same way, with `test-signing.pem` as its name. Then make another environment:
+
+1. **Settings → Environments → New environment**, with the name `test`.
+2. Under **Deployment branches and tags**, add only `dev`.
+3. **Add environment secret**: the name is `TEST_SIGNING_KEY`, and the value is everything in `test-signing.pem`.
+
+Its public half goes in `TEST_KEYS`, in the same file. Losing this one does no harm: the next test build of HoardStuff can trust another.
+
+## 4. The settings of the repository
 
 - **Settings → General → Pull Requests:** only squash merging, and **Automatically delete head branches**.
 - **Settings → Rules → Rulesets**, one for `main`, set to **Active**: no deletion, no force pushes, a pull request before merging, only squash, and the status check `CI passed`.

@@ -108,6 +108,77 @@ jobs:
           gh release upload "$NUMBER" out/list.txt --repo "$GITHUB_REPOSITORY"
           gh release edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --draft=false --latest
 
+  # Each push to dev makes a test version of what changed. Test builds of HoardStuff look for them in the release
+  # "testing", which is never the latest. They are signed with a key of their own, that no release of HoardStuff trusts.
+  test:
+    name: Test versions
+    needs: [no-code, check]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    concurrency: test
+    environment: test
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # to know when each package last changed
+          path: marketplace
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: raetha/hoardstuff
+          ref: dev
+          path: hoardstuff
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Get what signs
+        run: |
+          pip install --only-binary=:all: "$(grep '^cryptography==' hoardstuff/requirements.txt)"
+      - name: Make and sign the test versions
+        id: make
+        working-directory: hoardstuff
+        env:
+          SIGNING_KEY: ${{ secrets.TEST_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+              echo "::notice::There is no TEST_SIGNING_KEY yet, so there are no test versions."
+              exit 0
+          fi
+          before=()
+          files=$(gh release view testing --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' || true)
+          if grep -qx list.txt <<< "$files"; then
+              gh release download testing --repo "$GITHUB_REPOSITORY" --pattern list.txt --dir ../before
+              before=(--before ../before/list.txt)
+          fi
+          python -m hoardstuff.packages.releasing ../marketplace ../out --test --number "$(date +%s)" "${before[@]}" > ../notes.md
+          cat ../notes.md
+          if grep -q '^- ' ../notes.md; then echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Publish them
+        if: steps.make.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view testing --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+              gh release create testing --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Test versions" \
+                  --notes "What is on dev, for test builds of HoardStuff. Releases of HoardStuff never use these."
+          # The list goes last, so that nobody reads of a package that isn't there yet.
+          gh release upload testing out/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload testing out/list.txt --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Take away what the list no longer has
+        if: steps.make.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n +2 out/list.txt | jq -r '.packages[].versions[].address | split("/") | last' | sort > listed
+          gh release view testing --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep '\.zip$' | sort > there
+          comm -13 listed there | while read -r file; do
+              gh release delete-asset testing "$file" --repo "$GITHUB_REPOSITORY" --yes
+          done
+
   sync-dev:
     needs: [no-code, check, release]
     if: >-
