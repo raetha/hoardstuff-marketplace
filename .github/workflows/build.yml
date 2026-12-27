@@ -19,17 +19,39 @@ jobs:
           persist-credentials: false
       - name: Only descriptions, words, lists and pictures
         run: |
-          found=$(find collections themes -type f ! -name '*.yaml' ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.webp' 2> /dev/null || true)
+          found=$(find collections themes -type f ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.webp' 2> /dev/null || true)
           if [ -n "$found" ]; then
               echo "Only plugins may hold anything else:"
               echo "$found"
               exit 1
           fi
 
+  check:
+    name: Packages can be used
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: marketplace
+      # The check is HoardStuff's own, so that nothing passes here that a server would refuse.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: raetha/hoardstuff
+          ref: dev
+          path: hoardstuff
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Each package
+        working-directory: hoardstuff
+        run: python -m hoardstuff.packages ../marketplace
+
   ci:
     name: CI passed
     if: always()
-    needs: [no-code]
+    needs: [no-code, check]
     runs-on: ubuntu-24.04
     permissions: {}
     steps:
