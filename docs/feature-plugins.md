@@ -1,6 +1,6 @@
 # Making a plugin with a feature
 
-A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) is a complete example. If you only want another type of collection, or colours, you don't need one: types and themes hold no code.
+A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) and [`features/coin-books`](../features/coin-books) are complete examples. If you only want another type of collection, or colours, you don't need one: types and themes hold no code.
 
 The interface is new, and can still change until HoardStuff's first release.
 
@@ -56,9 +56,11 @@ A collection has the plugin when its type names it, in `collection.json`: `"plug
 
 Everything comes from `hoardstuff.plugins.features`, and [`here.py`](https://github.com/raetha/hoardstuff/blob/dev/hoardstuff/plugins/here.py) has all of it, each with a line on what it does. The most important is `Here`: one person, looking at one collection. It already knows what that person may see and change, and refuses the rest.
 
+To go over everything of a type that a person can see, in this collection and their others, use `here.alike(how)`. You give it a function that turns what a thing says into the few facts you care about, and get the things grouped by those. It is remembered until something changes, so it stays quick with thousands. `here.known(numbers)` then gives you the ones a page shows.
+
 | Ask for | To |
 | --- | --- |
-| `"things": "read"` | See the things in the collection: `here.things()`, `here.thing()` |
+| `"things": "read"` | See the things in the collection: `here.things()`, `here.thing()`, `here.alike()` |
 | `"things": "change"` | Also put them in what you keep, and take them out: `here.put()`, `here.take_out()` |
 | `"places": true` | Know where something you keep is, and let people pick a place |
 | `"loans": true` | Know what is lent out: `thing.lent` |
@@ -72,6 +74,7 @@ Each kind in `keeps` can have:
 
 - **`says`**: what one says of itself, each with the longest text it can be (`{"text": 500}`), or as a list of so many texts of such a length (`{"words": 20, "each": 60}`). Anything else is cut or dropped. Fill in `takes` to look it over once more: it also gets what comes out of an export that someone may have changed.
 - **`owned`**: it is of one person, who can change it. Otherwise it is of whoever manages the collection.
+- **`open`**: the names in `says` that everyone who can add things may change, such as what nobody in the household is looking for.
 - **`holds`**: things are really in it, as cards are in a deck, and not in their place meanwhile. HoardStuff then shows it on the page of a thing, in places, in the search and where things are scanned, with the `words` you give it. A copy can be in one such thing at a time.
 - **`parts`**: the parts that a thing can be in, such as a sideboard.
 - **`most`**: how many a collection can have. It is 200 without this.
@@ -81,11 +84,14 @@ HoardStuff stores it all, so it is in backups and exports, and goes when someone
 ## Pages
 
 - `@page("<n>/edit/")` makes a method a page at `/collections/<collection>/<plugin>/<n>/edit/`, and gives it the number. `<n>/` is the page of something you keep, and `new/` starts one.
-- A page that is just opened can't change anything. Check `here.is_form`, or use `@page(…, post=True)`.
+- A page that is just opened can't change anything. Check `here.is_form`, or use `@page(…, post=True)`. Call `here.alone()` first in a form that looks at what there is before it starts something, so that two clicks don't start two.
+- `here.only_managers()` keeps everyone else off a page.
 - Answer with `Shown("a.html", {…}, title)` or `Away(address)`. If something isn't there: `raise here.not_there()`.
-- Templates are [Django's](https://docs.djangoproject.com/en/stable/ref/templates/language/). They have `here`, what you give them, and these: `{% picture thing %}`, `{% front thing %}`, `{% place where %}`, `{% field one %}`, `{% address "new/" %}`, `{% scan_into bundle %}`. Every form needs `{% csrf_token %}`.
+- Templates are [Django's](https://docs.djangoproject.com/en/stable/ref/templates/language/). They have `here`, what you give them, and these: `{% picture thing %}`, `{% front thing %}`, `{% place where %}`, `{% whose_in thing %}`, `{% field one %}`, `{% address "new/" %}`, `{% scan_into bundle %}`. Every form needs `{% csrf_token %}`.
 - Use HoardStuff's own classes (`btn`, `row`, `sections`, `grid`), so that every theme fits. No scripts, and no colours written out.
 - Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page.
+
+Fill in `begin` to offer something in a collection that is still empty.
 
 ## What isn't allowed
 
