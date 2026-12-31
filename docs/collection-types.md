@@ -146,6 +146,6 @@ With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repos
 cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace/collections/teapots
 ```
 
-It says everything that is wrong, in sentences. Then make a zip file of the folder and add it to a server of your own, under **Server settings → Marketplace → Add from a file**. It holds no code, so every server takes it.
+It says everything that is wrong, in sentences. Then make a zip file of the folder and add it to a server of your own, under **Marketplace → Add from a file**. It holds no code, so every server takes it.
 
 What is offered here is given to everyone with [CC0](../LICENSES/CC0-1.0.txt). It can't have a maker's logo, or data that its owner doesn't let anyone reuse.

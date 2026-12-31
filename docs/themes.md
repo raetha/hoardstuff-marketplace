@@ -45,6 +45,6 @@ With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repos
 cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace/themes/orchard
 ```
 
-Then make a zip file of the folder, add it under **Server settings → Marketplace → Add from a file**, and pick it on **Your account**. Look at a collection, a thing, the statistics and a form, in light and in dark.
+Then make a zip file of the folder, add it under **Marketplace → Add from a file**, and pick it on **Your account**. Look at a collection, a thing, the statistics and a form, in light and in dark.
 
 `package`, the name of the folder, is stored for whoever picks the theme, so never change it. Raise `version` with each change, and say what is new in `changes`. What is offered here is given to everyone with [CC0](../LICENSES/CC0-1.0.txt).

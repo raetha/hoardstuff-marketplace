@@ -1,4 +1,4 @@
-# Coin books
+# Coin and stamp books
 
 The plugin [`features/coin-books`](../features/coin-books) has a book for each series of coins, with a place for every year and mint, and lets people make their own for any coins or stamps. Coins have no source that lets anyone keep its list, so the books are our own, written from plain facts: which year was made at which mint. `printed.py` has them, and says at its top how a line is written.
 
