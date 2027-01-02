@@ -17,12 +17,14 @@ Every package is signed, and HoardStuff only trusts what this key signed. Make i
 
 ```
 openssl genpkey -algorithm ed25519 -out signing.pem
-openssl pkey -in signing.pem -pubout
+docker run --rm -i --network none --entrypoint python3 ghcr.io/raetha/hoardstuff:dev -m hoardstuff.packages.other_half < signing.pem
 ```
 
 The first line makes the key. Whoever has it can put code on every server that uses this marketplace, so it goes in two places only: the secret of step 2, and somewhere safe of your own, such as a password manager. Never put it in a chat, a message or a repository. If it is lost, servers need an update of HoardStuff before they trust a new one.
 
-The second line shows its public half, from `-----BEGIN PUBLIC KEY-----` to the end. That one is no secret. It goes in `KEYS` in HoardStuff's `packages/signing.py`.
+The second line shows its public half, which starts with `Key(`. That one is no secret. It goes in `KEYS` in HoardStuff's `packages/signing.py`. The container only works it out, and has no network.
+
+Everything is signed in two ways with this one key: with Ed25519, and with ML-DSA-65, which a quantum computer can't forge either. HoardStuff wants both to be right. Why one key is enough is in its `docs/architecture.md`, "The marketplace". Each run that signs something also shows the public half in its log, after `Signed with`.
 
 If your computer's `openssl` doesn't know Ed25519, as an older Mac's may not, install a newer one first.
 
