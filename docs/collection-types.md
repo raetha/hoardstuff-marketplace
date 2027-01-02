@@ -81,6 +81,8 @@ Without a `lookup`, people fill in everything. These parts say something about a
 - **`features`** is what HoardStuff does for them. [`features.py`](https://github.com/raetha/hoardstuff/blob/dev/hoardstuff/inventory/features.py) lists them all, each with a line on what it is.
 - **`asks`** has the boxes of the search, for when there is a service: `title`, `maker`, `publisher`, `number` and `year`, each with its name.
 - **`shops`** are links that look for a thing in a shop, with `{q}` where the words go. **`shop_words`** says which words those are.
+- **`sold_as`** is how HoardStuff knows one by its barcode, for the scanner that takes anything. `categories` are the names that shops sort it under, and `words` are what stands in a shop's title of one: `{"categories": ["Teapots"], "words": ["teapot", "tea set"]}`. Only give words that hardly ever stand on anything else.
+- **`looks_like`** is how HoardStuff knows one by a photo, when recognizing pictures is turned on. It names things from the plugin's own list (`THINGS` in [`features/picture-keywords/things.py`](../features/picture-keywords/things.py)): `["Pottery or glass"]`. With these two, people are also told of your type when they scan such a thing on a server that doesn't have it yet.
 - **`called`** has other names of the usual columns in files, such as `{"maker": ["potter"]}`, and **`schema`** what an export calls them, in the words of [schema.org](https://schema.org).
 - **`plugins`** names the plugins with a feature that suit it: `{"short-notes": {}}`. What stands between the braces is for that plugin. HoardStuff offers them to whoever installs the type, but nobody has to take them, so the type has to work without.
 
