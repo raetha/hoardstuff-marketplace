@@ -11,7 +11,7 @@ It has four sections:
 | Services | Where details, prices and sync come from. Each names the websites it asks, and can't ask others | Yes |
 | Features | Plugins such as decks, coin books, card scanning and keywords from pictures | Yes |
 
-HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases, under **Server settings → Marketplace**. What is offered here has been checked, tested and signed. The first release is still to come.
+HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases, under **Marketplace**. What is offered here has been checked, tested and signed. The first release is still to come.
 
 ## Making your own
 
@@ -21,6 +21,6 @@ HoardStuff comes with everything made here, so a server without internet lacks n
 - [A card game](docs/card-games.md)
 - [A plugin with a feature](docs/feature-plugins.md), with an [example](templates/features/short-notes), also for the camera and for recognizing what is in a picture
 
-HoardStuff takes any of them as a zip file, under **Server settings → Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.
+HoardStuff takes any of them as a zip file, under **Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.
 
 To change something that is here, see [CONTRIBUTING.md](CONTRIBUTING.md). How releases are set up, for the owner: [docs/releasing.md](docs/releasing.md).

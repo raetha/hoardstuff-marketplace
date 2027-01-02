@@ -169,4 +169,4 @@ With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repos
 cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace
 ```
 
-To try it on a server of your own, set `HOARDSTUFF_UNSIGNED_PLUGINS=true` for the container. Then make a zip file of the folder, and add it under **Server settings → Marketplace → Add from a file**, with a type that names it.
+To try it on a server of your own, set `HOARDSTUFF_UNSIGNED_PLUGINS=true` for the container. Then make a zip file of the folder, and add it under **Marketplace → Add from a file**, with a type that names it.
