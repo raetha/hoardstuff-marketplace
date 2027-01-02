@@ -23,6 +23,15 @@ The plugin [`features/picture-keywords`](../features/picture-keywords) recognize
 - Jewelry gets one kind, and at most three materials.
 - **Which words for which type** is in the package of the type, as names of groups (`GROUPS` in `words.py`).
 
+## What a thing is
+
+Someone can show a thing without a barcode to HoardStuff's scanner, which then suggests where it goes. The words above say what is *in* a picture, and a painting of a chair has a chair in it. So `things.py` has a second, short list: what the thing itself is, such as a painting, a coin or a piece of furniture, each asked for in several ways.
+
+- **Only one can be right**, so they are compared with each other, and with what a camera sees when it isn't held at a thing at all (`NOTHING`). HoardStuff names those that are likely enough, at most three.
+- **The package of a type names its own** in `looks_like`. A thing that no type names is still recognized, so that a type from someone else can name it.
+- Tried on 459 photos of Open Images in January 2027, which show a thing somewhere in a scene and not held in front of a camera: the right one comes first in 77% with the small model and 77% with the medium one. Coins, banknotes, records, LEGO, games and instruments do best; posters, and books on a shelf, worst.
+- After a change there, run `scripts/make_things.py` in the same way as below. Never rename one: packages go by the names.
+
 ## Any phrase
 
 SigLIP 2 has a second half, which turns a phrase into the same kind of numbers.
