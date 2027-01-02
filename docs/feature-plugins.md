@@ -102,7 +102,7 @@ HoardStuff stores it all, so it is in backups and exports, and goes when someone
 - Answer with `Shown("a.html", {…}, title)` or `Away(address)`. If something isn't there: `raise here.not_there()`.
 - Templates are [Django's](https://docs.djangoproject.com/en/stable/ref/templates/language/). They have `here`, what you give them, and these: `{% picture thing %}`, `{% front thing %}`, `{% place where %}`, `{% whose_in thing %}`, `{% field one %}`, `{% address "new/" %}`, `{% scan_into bundle %}`. Every form needs `{% csrf_token %}`.
 - Use HoardStuff's own classes (`btn`, `row`, `sections`, `grid`), so that every theme fits. No scripts, and no colours written out.
-- Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page.
+- Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page. A plugin brings its own translations: see [Translating a package](translations.md).
 
 Fill in `begin` to offer something in a collection that is still empty.
 

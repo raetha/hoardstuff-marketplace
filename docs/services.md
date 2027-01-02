@@ -15,7 +15,7 @@ services/shelfie/
   icon.svg
 ```
 
-More `.py` files are fine, and a `README.md`. Start from [`templates/services/shelfie`](../templates/services/shelfie), which has all three. `icon.svg` is [its icon](collection-types.md#an-icon), and this is `service.json`:
+More `.py` files are fine, a `README.md`, and [translations](translations.md) in `locale`. Start from [`templates/services/shelfie`](../templates/services/shelfie), which has all three. `icon.svg` is [its icon](collection-types.md#an-icon), and this is `service.json`:
 
 ```json
 {

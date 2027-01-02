@@ -8,7 +8,7 @@ For whoever changes something here. How to make each kind of package is in the g
 | `services/`, `features/` | Plugins, which are Python |
 | `templates/` | The examples of the guides, checked like the rest but not offered |
 | `scripts/` | `check_coins.py` says when the coin books need a new year, `make_words.py` makes the words for picture keywords |
-| `docs/` | The guides, this page, [releasing.md](releasing.md) and [audits.md](audits.md) |
+| `docs/` | The guides, [how to translate](translations.md), this page, [releasing.md](releasing.md) and [audits.md](audits.md) |
 
 ## Trying a change
 

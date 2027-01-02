@@ -12,7 +12,7 @@ For a kind within a type, such as another card game, see [Adding a card game](ca
 collections/teapots/
   collection.json
   icon.svg
-  locale/de.json
+  locale/de.po
 ```
 
 `icon.svg` is [its icon](#an-icon), `locale` is for translations, and a `README.md` is fine. Nothing else can be in it. This is the least that `collection.json` can say:
@@ -129,17 +129,7 @@ Private details can't be in statistics.
 
 ## Translations
 
-Write the package in English. `locale/de.json` has the same words in German:
-
-```json
-{
-  "words": {"Teapots": "Teekannen", "a teapot": "eine Teekanne", "Holds": "Fasst"},
-  "counted": ["{n} Teekanne", "{n} Teekannen"],
-  "plural": "nplurals=2; plural=(n != 1);"
-}
-```
-
-What isn't in it shows in English.
+Write the package in English. `locale/de.po` has the same words in German, and HoardStuff makes that file for you to fill in: see [Translating a package](translations.md). What isn't in it shows in English.
 
 ## Try it
 
