@@ -6,6 +6,7 @@ Bug reports, fixes and new packages are welcome.
 - **Pull requests** go against the `dev` branch.
 - **Before opening one**, run the check, with HoardStuff's `dev` branch in a folder beside this one: `cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace ../hoardstuff-marketplace/templates`. It needs Python 3.15 and nothing else, and says everything that is wrong in sentences.
 - **Raise the package's `version`**, and say in its `changes` what is new, for whoever runs a server.
+- **Translations** are in each package, and HoardStuff makes the file to fill in: see [docs/translations.md](docs/translations.md).
 
 The guides for making each kind of package are listed in the [README](README.md), and how this repository works is in [docs/development.md](docs/development.md).
 

@@ -21,6 +21,8 @@ HoardStuff comes with everything made here, so a server without internet lacks n
 - [A card game](docs/card-games.md)
 - [A plugin with a feature](docs/feature-plugins.md), with an [example](templates/features/short-notes), also for the camera and for recognizing what is in a picture
 
+Each can bring [its own translations](docs/translations.md).
+
 HoardStuff takes any of them as a zip file, under **Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.
 
 To change something that is here, see [CONTRIBUTING.md](CONTRIBUTING.md). How releases are set up, for the owner: [docs/releasing.md](docs/releasing.md).
