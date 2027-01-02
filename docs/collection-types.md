@@ -60,6 +60,7 @@ It can also have:
 - **`hint`** helps whoever fills it in. **`unit`** goes behind a number.
 - **`column`** shows it in the List view. Give a shorter name instead of `true` if the label is long.
 - **`filter`** puts a choice above the collection. **`pick`** is for a text or list that people look for one by one, such as the stones of a jewel.
+- **`subject`** is for a text, list or choice that says what a thing is about, such as a genre, a character or a team. Following it shows everything that matches, of every type. Leave it out for who made the thing and what it is made of. If the maker itself is what it is about, such as the theme of a building set, give the type the feature `maker_is_subject`.
 - **`private`** keeps it from everyone but the owner, like a price. **`report`** puts it in the report for an insurer.
 - **`work`** is the same for every edition, such as what a book is about. **`only`** lists the options of the field `format` that it is for.
 - **`upto`** names another number, to show both as one: 2 to 4 players.
@@ -147,6 +148,6 @@ With [HoardStuff's code](https://github.com/raetha/hoardstuff) beside this repos
 cd hoardstuff && python -m hoardstuff.packages ../hoardstuff-marketplace/collections/teapots
 ```
 
-It says everything that is wrong, in sentences. Then make a zip file of the folder and add it to a server of your own, under **Server settings → Marketplace → Add from a file**. It holds no code, so every server takes it.
+It says everything that is wrong, in sentences. Then make a zip file of the folder and add it to a server of your own, under **Marketplace → Add from a file**. It holds no code, so every server takes it.
 
 What is offered here is given to everyone with [CC0](../LICENSES/CC0-1.0.txt). It can't have a maker's logo, or data that its owner doesn't let anyone reuse.
