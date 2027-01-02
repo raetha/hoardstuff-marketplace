@@ -5,9 +5,16 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+  # By hand, on dev: a test version of every package, whether it changed or not.
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  # The commit of HoardStuff whose code makes and signs releases. Never a branch: this code runs beside the key that
+  # every server trusts, so only what was looked at may. Change it as docs/releasing.md says.
+  SIGNS_WITH: 295b54f51d36d44d9b24a417ade780a87d6ac465
 
 jobs:
   no-code:
@@ -30,17 +37,20 @@ jobs:
   check:
     name: Packages can be used
     runs-on: ubuntu-24.04
+    outputs:
+      draft: ${{ steps.hold.outputs.draft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           path: marketplace
-      # The check is HoardStuff's own, so that nothing passes here that a server would refuse.
+      # The check is HoardStuff's own, so that nothing passes here that a server would refuse. What goes to main is
+      # checked with the code that will release it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           repository: raetha/hoardstuff
-          ref: dev
+          ref: ${{ (github.base_ref == 'main' || github.ref == 'refs/heads/main') && env.SIGNS_WITH || 'dev' }}
           path: hoardstuff
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -48,13 +58,21 @@ jobs:
       - name: Each package
         working-directory: hoardstuff
         run: python -m hoardstuff.packages ../marketplace ../marketplace/templates
+      - name: Is the first release held back?
+        id: hold
+        run: |
+          if [ -e marketplace/DRAFT ]; then
+              echo "::notice::There is a DRAFT file, so nothing is released."
+              echo "draft=true" >> "$GITHUB_OUTPUT"
+          fi
 
   # A version that wasn't released yet goes into a new release, signed, with the list that every HoardStuff reads.
   # What was released before stays in the release it came with, so that people can go back.
+  # While there is a DRAFT file this job doesn't start, and so never gets the key.
   release:
     name: Release what is new
     needs: [no-code, check]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.draft != 'true'
     runs-on: ubuntu-24.04
     concurrency: release
     environment: release
@@ -69,7 +87,7 @@ jobs:
         with:
           persist-credentials: false
           repository: raetha/hoardstuff
-          ref: dev
+          ref: ${{ env.SIGNS_WITH }}
           path: hoardstuff
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -114,7 +132,7 @@ jobs:
   test:
     name: Test versions
     needs: [no-code, check]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-24.04
     concurrency: test
     environment: test
@@ -144,6 +162,7 @@ jobs:
         env:
           SIGNING_KEY: ${{ secrets.TEST_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
+          EVERY: ${{ github.event_name == 'workflow_dispatch' && 'yes' || '' }}
         run: |
           if [ -z "$SIGNING_KEY" ]; then
               echo "::notice::There is no TEST_SIGNING_KEY yet, so there are no test versions."
@@ -155,7 +174,7 @@ jobs:
               gh release download testing --repo "$GITHUB_REPOSITORY" --pattern list.txt --dir ../before
               before=(--before ../before/list.txt)
           fi
-          python -m hoardstuff.packages.releasing ../marketplace ../out --test --number "$(date +%s)" "${before[@]}" > ../notes.md
+          python -m hoardstuff.packages.releasing ../marketplace ../out --test ${EVERY:+--all} --number "$(date +%s)" "${before[@]}" > ../notes.md
           cat ../notes.md
           if grep -q '^- ' ../notes.md; then echo "new=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Publish them
@@ -184,7 +203,8 @@ jobs:
     needs: [no-code, check, release]
     if: >-
       always() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      needs.no-code.result == 'success' && needs.check.result == 'success' && needs.release.result == 'success'
+      needs.no-code.result == 'success' && needs.check.result == 'success' &&
+      (needs.release.result == 'success' || needs.release.result == 'skipped')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -209,7 +229,7 @@ jobs:
               fi
           fi
           if [ "$released" = true ]; then
-              git push --force origin origin/main:refs/heads/dev
+              git push --force-with-lease="dev:$(git rev-parse origin/dev)" origin origin/main:refs/heads/dev
           else
               echo "dev has changes that aren't on main: left as it is"
           fi
