@@ -11,7 +11,7 @@ themes/orchard/
   theme.json
 ```
 
-`locale` can hold translations of its name and what it is about, as with a [collection type](collection-types.md#translations). `theme.json` has a `light` and a `dark`, each with all of these, written like `#1f1428`:
+`locale` can hold translations of its name and what it is about, as with [every package](translations.md). `theme.json` has a `light` and a `dark`, each with all of these, written like `#1f1428`:
 
 | Colour | Where |
 | --- | --- |

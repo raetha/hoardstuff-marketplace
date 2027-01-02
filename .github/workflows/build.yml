@@ -27,7 +27,7 @@ jobs:
       # An SVG file can hold a script. An icon can't: the check below refuses all but plain paths in it.
       - name: Only descriptions, words, lists and pictures
         run: |
-          found=$(find collections themes -type f ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.webp' ! -name icon.svg 2> /dev/null || true)
+          found=$(find collections themes -type f ! -name '*.json' ! -name '*.po' ! -name '*.md' ! -name '*.png' ! -name '*.webp' ! -name icon.svg 2> /dev/null || true)
           if [ -n "$found" ]; then
               echo "Only plugins may hold anything else:"
               echo "$found"
