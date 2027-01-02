@@ -1,6 +1,6 @@
 # Making a plugin with a feature
 
-A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) and [`features/coin-books`](../features/coin-books) are complete examples. If you only want another type of collection, or colours, you don't need one: types and themes hold no code. To connect another site, make a [service](services.md).
+A plugin adds something to collections that a description can't: pages of its own, and things it keeps, such as decks. [`features/decks`](../features/decks) and [`features/coin-books`](../features/coin-books) are complete examples, and [`features/round-years`](../features/round-years) is a small one that [adds to every type](#on-hoardstuffs-own-pages). If you only want another type of collection, or colours, you don't need one: types and themes hold no code. To connect another site, make a [service](services.md).
 
 The interface is new, and can still change until HoardStuff's first release.
 
@@ -78,6 +78,7 @@ To go over everything of a type that a person can see, in this collection and th
 | `"loans": true` | Know what is lent out: `thing.lent` |
 | `"people": true` | Know whose a thing is, and who made what you keep |
 | `"camera": true` | Run scripts of your own on the pages with the camera |
+| `"everywhere": true` | Be there for every type of collection, without a type that names the plugin |
 
 People read these before they install a plugin, so ask for as little as you can. Prices, notes about a copy and private details are never given.
 
@@ -105,6 +106,56 @@ HoardStuff stores it all, so it is in backups and exports, and goes when someone
 - Mark every text that people read: `_("…")` in code, `{% translate "…" %}` in a page. A plugin brings its own translations: see [Translating a package](translations.md).
 
 Fill in `begin` to offer something in a collection that is still empty.
+
+## On HoardStuff's own pages
+
+A plugin can add a part to the page of a thing, and one to the home page. Say which in `plugin.json`, and fill in the method for each:
+
+```json
+"permissions": { "things": "read", "everywhere": true },
+"shows": ["things", "home"]
+```
+
+```python
+class RoundYears(Feature):
+    home = gettext_lazy("Round years"), gettext_lazy("What turns 25, 50, 75 or 100 this year")
+
+    def on_things(self, around: Around, things):
+        return {thing.n: Shown("thing.html", {"years": 50}, _("Round years"), data={"years": 50}) for thing in things}
+
+    def on_home(self, around: Around):
+        return Shown("home.html", {"rows": []}, data={"things": []})
+```
+
+- **`on_things`** gets several things at once, and answers by the number of each. Leave out those that you have nothing to say about. Ask for what you need for all of them in one go, since a program can ask about hundreds.
+- **`on_home`** answers with one part, or None when there is nothing. `home` has its heading and a line below it. People can move it or leave it out.
+- **`data`** is the same as plain data, for programs that ask HoardStuff instead of reading a page: texts, numbers, yes and no, lists and dicts. Fill it in whenever there is something to show.
+- **`Around`** is one person, and all the collections they can see that the plugin is for: `around.shelves`, `around.alike(how, kinds)`, `around.known(numbers)`, `around.bundles(kind)`, `around.learned(kind, names)` and `around.made_by_address(name)`. It only looks. HoardStuff asks for a part on every visit, so keep to `alike`, which is remembered.
+- Both are left out when they fail, and never show on public pages.
+
+## Work that happens by itself
+
+A plugin can look things up while nobody waits. [`features/about-makers`](../features/about-makers) asks Wikidata who made what people have:
+
+```json
+"jobs": { "look_up": 6 },
+"websites": ["www.wikidata.org"],
+"learns": { "maker": { "says": { "born": { "text": 10 } }, "days": 180 } }
+```
+
+```python
+    def look_up(self, work: Work):
+        makers = work.alike(by_maker, ["books"])
+        for name in work.due("maker", makers):
+            work.learn("maker", name, find(work, name))
+```
+
+- **`jobs`** has the names of your methods, with the hours between two runs.
+- **`websites`** has every website that it asks. `work.ask(address, {…})` gives the answer in JSON, or None when there is nothing. It raises `SourceError` when the website can't answer. Anything else than these websites is refused.
+- **`learns`** says what you keep of what you found out: what one can say, as in `keeps`, and for how many days. `work.due(kind, names)` gives those to ask about now, `work.learn(kind, name, {…})` keeps an answer, and `{}` notes that there was none. Keep only what is about the name itself. Nothing in it may say who has it.
+- **A run** asks at most 200 questions in at most five minutes. HoardStuff then ends it, and the next one goes on, so keep each answer as soon as you have it.
+- A job sees what things say, and not whose they are. It can't change anything that people have.
+- **A plugin with both `jobs` and `websites` starts off.** People turn it on themselves, because it tells a website what they have. Say in `about` which one it asks.
 
 ## The camera
 
