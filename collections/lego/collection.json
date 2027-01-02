@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "lego",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "LEGO sets",
   "about": "Sets by theme, with their pieces and whether they are built or sealed.",
   "one": "a set",
@@ -48,6 +48,7 @@
     {"name": "LEGO", "url": "https://www.lego.com/en-us/search?q={q}"},
     {"name": "BrickLink", "url": "https://www.bricklink.com/v2/search.page?q={q}"}
   ],
+  "sold_as": {"categories": ["LEGO"], "words": ["LEGO"]},
   "fields": [
     {"key": "set_number", "label": "Set number", "kind": "text", "column": true, "called": ["set num", "number"]},
     {

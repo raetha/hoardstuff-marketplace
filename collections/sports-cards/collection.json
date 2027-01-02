@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "sports-cards",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Sports cards",
   "about": "Cards by sport and team, with parallels, numbers and grades.",
   "one": "a sports card",
@@ -26,6 +26,7 @@
     "series": ["set", "set name", "edition name", "expansion"],
     "series_number": ["card number", "collector number", "number"]
   },
+  "sold_as": {"categories": ["Sports Trading Cards"]},
   "fields": [
     {
       "key": "sport",

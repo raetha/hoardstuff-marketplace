@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "art",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Art",
   "about": "Paintings, prints, sculpture and more, with your own photos.",
   "one": "an artwork",
@@ -31,6 +31,7 @@
       "size": "size"
     }
   },
+  "sold_as": {"categories": ["Artwork", "Posters, Prints, & Visual Artwork"]},
   "fields": [
     {
       "key": "format",

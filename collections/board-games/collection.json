@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "board-games",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Board games",
   "about": "Games with their expansions, and how many people can play.",
   "one": "a game",
@@ -30,6 +30,7 @@
     "types": ["Game", "Product"],
     "names": {}
   },
+  "sold_as": {"categories": ["Board Games", "Card Games", "Dice Games"], "words": ["board game", "card game", "dice game", "strategy game", "party game"]},
   "fields": [
     {
       "key": "format",

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "card-games",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": "Collectible card games",
   "about": "Cards of games such as Magic and Pokémon, by set, with decks.",
   "one": "a card",
@@ -51,6 +51,7 @@
   "shops": [
     {"name": "TCGplayer", "url": "https://www.tcgplayer.com/search/all/product?q={q}"}
   ],
+  "sold_as": {"categories": ["Collectible Trading Cards", "Trading Card Games"], "words": ["trading card", "trading cards", "trading card game", "booster pack"]},
   "fields": [
     {
       "key": "finish",

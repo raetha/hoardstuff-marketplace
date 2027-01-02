@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "dvds",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "DVDs & Blu-rays",
   "about": "Films and series on DVD, Blu-ray and 4K, or digital, down to which seasons you have.",
   "one": "a disc",
@@ -39,6 +39,7 @@
     }
   },
   "shop_words": ["title", "data.format"],
+  "sold_as": {"categories": ["DVDs & Videos", "DVDs & Blu-rays", "DVDs", "Blu-ray"], "words": ["DVD", "Blu-ray", "Blu ray", "Bluray", "4K Ultra HD", "UHD", "VHS", "LaserDisc"]},
   "fields": [
     {
       "key": "format",

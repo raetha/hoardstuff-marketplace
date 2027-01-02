@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "video-games",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Video games",
   "about": "Games for any console or computer, with their add-ons.",
   "one": "a game",
@@ -38,6 +38,7 @@
   "shops": [
     {"name": "Steam", "url": "https://store.steampowered.com/search/?term={q}", "only": {"data.platform": ["Windows", "Mac", "Linux"]}}
   ],
+  "sold_as": {"categories": ["Video Games", "Video Game Software"], "words": ["video game", "PlayStation", "PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Xbox", "Nintendo Switch", "Nintendo DS", "Nintendo 3DS", "Nintendo Wii", "Wii", "Wii U", "GameCube", "Game Boy", "Sega Genesis"]},
   "fields": [
     {
       "key": "platform",

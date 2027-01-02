@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "jewelry",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Jewelry",
   "about": "Rings, watches and other pieces, with their metals and stones.",
   "one": "a piece of jewelry",
@@ -29,6 +29,7 @@
       "serial_number": "serialNumber"
     }
   },
+  "sold_as": {"categories": ["Jewelry"]},
   "fields": [
     {
       "key": "format",

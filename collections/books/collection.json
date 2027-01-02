@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "books",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Books",
   "about": "Hardcovers, paperbacks, ebooks and audiobooks, with their series and how far you are.",
   "one": "a book",
@@ -45,6 +45,7 @@
     {"name": "Bookshop.org", "by_country": {"com": "https://bookshop.org/search?keywords={q}", "co.uk": "https://uk.bookshop.org/search?keywords={q}"}},
     {"name": "AbeBooks", "url": "https://www.abebooks.com/servlet/SearchResults?kn={q}"}
   ],
+  "sold_as": {"categories": ["Books", "Print Books", "E-books", "Audiobooks"], "words": ["paperback", "hardcover", "hardback", "audiobook"]},
   "fields": [
     {
       "key": "format",
