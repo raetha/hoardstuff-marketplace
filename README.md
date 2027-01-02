@@ -23,4 +23,4 @@ HoardStuff comes with everything made here, so a server without internet lacks n
 
 HoardStuff takes any of them as a zip file, under **Server settings → Marketplace → Add from a file**. Services and features that weren't signed here also need a setting of the container.
 
-How releases are set up, for the owner: [docs/releasing.md](docs/releasing.md).
+To change something that is here, see [CONTRIBUTING.md](CONTRIBUTING.md). How releases are set up, for the owner: [docs/releasing.md](docs/releasing.md).

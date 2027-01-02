@@ -1,6 +1,6 @@
-# Setting up releases
+# Releases
 
-This is for whoever owns this repository. It is done once.
+This is for whoever owns this repository. Steps 1 to 4 are done once.
 
 | | Releases | Test versions |
 | --- | --- | --- |
@@ -45,7 +45,15 @@ Its public half goes in `TEST_KEYS`, in the same file. Losing this one does no h
 ## 4. The settings of the repository
 
 - **Settings → General → Pull Requests:** only squash merging, and **Automatically delete head branches**.
-- **Settings → Rules → Rulesets**, one for `main`, set to **Active**: no deletion, no force pushes, a pull request before merging, only squash, and the status check `CI passed`.
+- **Settings → Rules → Rulesets**, one for `main`, set to **Active**: no deletion, no force pushes, a pull request before merging, only squash, the status check `CI passed`, and code scanning results from CodeQL.
+- **Settings → Code security:** CodeQL's default setup. It finds the languages on `main`.
 - **Settings → Branches**, a classic rule for `dev`: nothing required, no deletion, force pushes allowed.
 
-After that, merging into `main` releases every package with a new version.
+## Releasing
+
+Nothing is released while there is a `DRAFT` file. After the first release, merging into `main` releases every package with a new version.
+
+1. Do a full review and record it in [audits.md](audits.md).
+2. Set `SIGNS_WITH` in `.github/workflows/build.yml`. It is the full commit ID of the HoardStuff that makes and signs the release, since its code runs beside the key. Use the commit of HoardStuff's latest release (`gh api repos/raetha/hoardstuff/commits/<version> --jq .sha`), or one from its `dev` while there is none. Before changing it, read what changed in `hoardstuff/packages/` between the two. If a package needs something newer, release HoardStuff first.
+3. For the first release, delete `DRAFT`.
+4. Open a pull request from `dev` into `main`. Its check uses `SIGNS_WITH` too, so what the release would refuse shows there.
