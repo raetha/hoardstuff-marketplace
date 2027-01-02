@@ -141,7 +141,7 @@ It gives back an object with `hint` (what to do, in a sentence), `looking`, `ope
 
 It has to be packed with gzip. `usual`, `most` and `unpacked` are megabytes. `kept` and `memory` say how many times the download it takes on the disk and in memory, which people see before it is fetched. Put a new number in the address when you change what is in the file.
 
-Your `Feature` then has `camera` (the words on the two buttons), `fetched` (what the page of data sources says about the file), and `read(name, body)`, which makes a `Recognizer` of it. A fingerprint has 32 bytes. `Prints` compares one with hundreds of thousands at once.
+Your `Feature` then has `camera` (the words on the two buttons), `fetched` (what the page of services says about the file), and `read(name, body)`, which makes a `Recognizer` of it. A fingerprint has 32 bytes. `Prints` compares one with hundreds of thousands at once.
 
 Pictures of what people have never go to the server. That is a rule, and whoever reads your scripts looks for it.
 
