@@ -9,7 +9,7 @@ It has four sections:
 | Collections | Types of things to collect, such as books, and kinds within them, such as Magic among card games | Never |
 | Themes | Colours for light and dark | Never |
 | Services | Where details, prices and sync come from. Each names the websites it asks, and can't ask others | Yes |
-| Features | Plugins such as decks, coin books, card scanning and keywords from pictures | Yes |
+| Features | Plugins such as decks, coin books, stamp books, card scanning and keywords from pictures | Yes |
 
 HoardStuff comes with everything made here, so a server without internet lacks nothing. With internet it finds newer versions between its releases, under **Marketplace**. What is offered here has been checked, tested and signed. The first release is still to come.
 
