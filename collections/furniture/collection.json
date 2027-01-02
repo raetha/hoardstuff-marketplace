@@ -15,6 +15,7 @@
   "view": "covers",
   "lookup": "furniture",
   "plugins": { "picture-keywords": { "words": ["subjects"] } },
+  "sold_as": {"categories": ["Furniture"]},
   "features": {
     "named_by_title": "never",
     "in_shops": false
