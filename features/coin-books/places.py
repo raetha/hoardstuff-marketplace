@@ -72,9 +72,7 @@ def _coins(line: str, us: bool, marked_from: int | None, this_year: int) -> list
 
 
 @lru_cache(maxsize=200)
-def _read(
-    lines: str, us: bool, marked_from: int | None, checked: int, this_year: int
-) -> tuple[Slot, ...]:
+def _read(lines: str, us: bool, marked_from: int | None, checked: int, this_year: int) -> tuple[Slot, ...]:
     found = {}
     for line in lines.splitlines():
         text = line.strip()[:LONGEST]
@@ -94,9 +92,7 @@ def _read(
     return tuple(slots)
 
 
-def read(
-    lines: str, *, us: bool = False, marked_from: int | None = None, checked: int = 0
-) -> tuple[Slot, ...]:
+def read(lines: str, *, us: bool = False, marked_from: int | None = None, checked: int = 0) -> tuple[Slot, ...]:
     """The places that these lines ask for, each once: by year, and otherwise as they were written.
 
     *marked_from* is only known for our own books, and so is *checked*, the last year that is sure: see
